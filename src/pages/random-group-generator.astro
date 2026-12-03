@@ -1,0 +1,95 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import TeamGenerator from '../components/TeamGenerator.astro';
+import FAQ from '../components/FAQ.astro';
+import { faqStructuredData, webAppStructuredData, type FaqItem } from '../site';
+
+const title = 'Random Group Generator – Make Random Groups for Class & Work | SplitMyTeam';
+const description =
+  'Make random groups from a list of names. Choose the number of groups or group size, keep certain people apart and export the groups. Free, fast and private.';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'How do I make random groups of 3 or 4?',
+    answer:
+      'Switch to “People per group” and enter 3 or 4. The generator calculates how many groups you need and keeps the sizes within one person of each other.',
+  },
+  {
+    question: 'Can I keep certain students apart?',
+    answer:
+      'Yes. Open “Keep people apart” and write the names on one line separated by commas. People on the same line always end up in different groups.',
+  },
+  {
+    question: 'Can I project the groups on a classroom screen?',
+    answer:
+      'Yes. The group cards are large and readable on a projector. You can also copy all groups into a slide, a chat or your learning platform.',
+  },
+  {
+    question: 'Can I save the groups for later?',
+    answer:
+      'Download them as a CSV file for Excel or Google Sheets, a TXT file, or create a share link. The link contains the groups, so you can bookmark it.',
+  },
+];
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  structuredData={[webAppStructuredData('Random Group Generator', Astro.url.href, description), faqStructuredData(faqItems)]}
+>
+  <div class="mb-4 max-w-4xl">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Random <span class="text-brand-600">Group</span> Generator
+    </h1>
+    <p class="text-muted mt-1.5">
+      Turn a class list, attendee list or team roster into random groups – ideal for classrooms, workshops and meetings.
+    </p>
+  </div>
+
+  <TeamGenerator unit="group" defaultCount={4} />
+
+  <article class="content mt-14">
+    <h2>Random groups for the classroom</h2>
+    <p>
+      Random grouping is one of the simplest ways to keep group work fair. Students meet classmates outside their usual
+      circle, nobody is picked last, and you avoid the same friends always working together.
+    </p>
+    <h3>A quick routine for teachers</h3>
+    <ol>
+      <li>Keep your class list in a document and paste it in at the start of the lesson.</li>
+      <li>Remove absent students – one name per line makes this a two-second job.</li>
+      <li>Choose <em>people per group</em> (for example 4 for lab tables) and press Generate.</li>
+      <li>Use <strong>random captain</strong> to choose a group leader or a spokesperson for the presentation.</li>
+      <li>Download the CSV to keep a record of who worked together.</li>
+    </ol>
+
+    <h2>Groups for workshops, training and meetings</h2>
+    <p>
+      Facilitators use random groups to mix departments, break up cliques and get new conversations going. A few ideas:
+    </p>
+    <ul>
+      <li><strong>Breakout rooms:</strong> generate groups, then copy each group into your video-call breakout rooms.</li>
+      <li><strong>Speed networking:</strong> press Shuffle between rounds to create fresh groups.</li>
+      <li>
+        <strong>Cross-team workshops:</strong> list people from the same team on one “keep apart” line so every group is
+        mixed.
+      </li>
+    </ul>
+
+    <h2>Choosing the right group size</h2>
+    <table>
+      <thead>
+        <tr><th>Group size</th><th>Works well for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td>Peer review, pair programming, language practice</td></tr>
+        <tr><td>3–4</td><td>Class projects, lab work, problem solving</td></tr>
+        <tr><td>5–6</td><td>Discussions, case studies, quizzes</td></tr>
+        <tr><td>7+</td><td>Debates, games, larger events</td></tr>
+      </tbody>
+    </table>
+    <p>Need sides for a match instead? Try the <a href="/">random team generator</a>.</p>
+
+    <FAQ items={faqItems} />
+  </article>
+</MainLayout>

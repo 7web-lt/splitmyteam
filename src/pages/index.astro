@@ -1,0 +1,123 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import TeamGenerator from '../components/TeamGenerator.astro';
+import FAQ from '../components/FAQ.astro';
+import AdPlaceholder from '../components/AdPlaceholder.astro';
+import { SITE_NAME, faqStructuredData, webAppStructuredData, type FaqItem } from '../site';
+
+const title = 'Random Team Generator – Split Names Into Fair Teams | SplitMyTeam';
+const description =
+  'Free random team generator. Paste a list of names, choose the number of teams or people per team, and get balanced random teams with optional captains. No sign-up.';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Is the random team generator really random?',
+    answer:
+      'Yes. Names are shuffled with the Fisher–Yates algorithm using your browser’s cryptographic random number generator, so every arrangement is equally likely when no “keep apart” rules are set.',
+  },
+  {
+    question: 'What happens if the names don’t divide evenly?',
+    answer:
+      'Teams stay balanced: the difference between the largest and smallest team is never more than one person. For example, 11 people in 3 teams become teams of 4, 4 and 3.',
+  },
+  {
+    question: 'Can two people have the same name?',
+    answer:
+      'Yes. Duplicate names are kept, because a group can include two people called Alex. Add a surname or initial if you need to tell them apart in the results.',
+  },
+  {
+    question: 'How do I stop two people from ending up on the same team?',
+    answer:
+      'Open “Keep people apart” and write their names on one line, separated by commas, for example “Anna, Ben”. Everyone on the same line is placed in a different team.',
+  },
+  {
+    question: 'Are my names stored or uploaded?',
+    answer:
+      'No. Teams are created in your browser and the names are never sent to our server. If you use Share link, the teams are stored inside the link itself, so only people you send it to can see them.',
+  },
+  {
+    question: 'How many names can I add?',
+    answer: 'Up to 500 names per split, each up to 60 characters long.',
+  },
+];
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  structuredData={[webAppStructuredData(SITE_NAME, Astro.site?.href, description), faqStructuredData(faqItems)]}
+>
+  <div class="mb-4 max-w-4xl">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Random Team <span class="text-brand-600">Generator</span>
+    </h1>
+    <p class="text-muted mt-1.5">
+      Paste names, pick how many teams you need and get fair, random teams in one click – free and private.
+    </p>
+  </div>
+
+  <TeamGenerator unit="team" defaultCount={2} />
+
+  <AdPlaceholder slot="home-below-tool" />
+
+  <article class="content mt-14">
+    <h2>How to use the random team generator</h2>
+    <ol>
+      <li><strong>Add the names.</strong> Type or paste one name per line. Empty lines are ignored automatically.</li>
+      <li>
+        <strong>Choose how to split.</strong> Pick a <em>number of teams</em>, or switch to <em>people per team</em> and the
+        tool works out how many teams you need.
+      </li>
+      <li>
+        <strong>Add options if you like.</strong> Tick “random captain” or list people who should be kept apart.
+      </li>
+      <li>
+        <strong>Press Generate.</strong> Not happy? Press <em>Shuffle</em> for a new draw. Copy the result, download it as
+        TXT or CSV, or share a link.
+      </li>
+    </ol>
+
+    <h2>Create balanced teams</h2>
+    <p>
+      SplitMyTeam always keeps team sizes as even as possible – no team is ever more than one person bigger than another.
+    </p>
+    <table>
+      <thead>
+        <tr><th>People</th><th>Setting</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>12</td><td>3 teams</td><td>4, 4, 4</td></tr>
+        <tr><td>11</td><td>3 teams</td><td>4, 4, 3</td></tr>
+        <tr><td>10</td><td>4 people per team</td><td>3 teams: 4, 3, 3</td></tr>
+        <tr><td>22</td><td>2 teams</td><td>11, 11 – ready for football</td></tr>
+      </tbody>
+    </table>
+    <p>
+      When you choose <em>people per team</em>, the generator rounds the number of teams up so nobody is left out, then
+      spreads people evenly. Larger teams are listed first.
+    </p>
+
+    <h2>Who can use this tool?</h2>
+    <ul>
+      <li><strong>Teachers</strong> – form classroom groups for projects and labs without picking favourites.</li>
+      <li><strong>Coaches</strong> – split a training session into fair sides in seconds.</li>
+      <li><strong>Event organisers</strong> – build quiz, hackathon or team-building groups from a guest list.</li>
+      <li><strong>Gamers and friends</strong> – pick sides for board games, party games or online matches.</li>
+      <li><strong>Workplaces</strong> – mix colleagues from different departments for workshops and retros.</li>
+    </ul>
+
+    <h2>Random team generator for sports and games</h2>
+    <p>
+      For five-a-side football, basketball or volleyball, set <em>people per team</em> to the squad size and SplitMyTeam
+      creates as many sides as your player list allows. Turn on <strong>random captains</strong> to decide who picks
+      tactics, wears the armband or goes first. If two strong players always dominate together, add them to
+      <strong>Keep people apart</strong> to spread the talent.
+    </p>
+    <p>
+      Running a tournament? Use the <a href="/split-into-teams/">split into teams guide</a> for tips on fair rotations,
+      or the <a href="/random-group-generator/">random group generator</a> for classes and workshops.
+    </p>
+
+    <FAQ items={faqItems} />
+  </article>
+</MainLayout>

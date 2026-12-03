@@ -1,0 +1,88 @@
+---
+import Copy from '@lucide/astro/icons/copy';
+import Crown from '@lucide/astro/icons/crown';
+import FileSpreadsheet from '@lucide/astro/icons/file-spreadsheet';
+import FileText from '@lucide/astro/icons/file-text';
+import Link from '@lucide/astro/icons/link';
+import Shuffle from '@lucide/astro/icons/shuffle';
+import UsersRound from '@lucide/astro/icons/users-round';
+
+interface Props {
+  unitPlural: string;
+}
+
+const { unitPlural } = Astro.props;
+---
+
+<section class="card flex min-h-full scroll-mt-4 flex-col p-5 sm:p-6 lg:scroll-mt-20" aria-labelledby="results-heading" data-results>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 id="results-heading" class="text-xl font-bold tracking-tight">Your {unitPlural}</h2>
+      <p class="text-muted text-sm" data-summary>Results appear here.</p>
+    </div>
+    <div class="flex flex-wrap gap-1.5" role="toolbar" aria-label="Result actions">
+      <button type="button" class="btn btn-soft" data-action="shuffle" disabled>
+        <Shuffle size={16} aria-hidden="true" /> Shuffle
+      </button>
+      <button type="button" class="btn btn-ghost" data-action="copy-all" disabled>
+        <Copy size={16} aria-hidden="true" /> Copy all
+      </button>
+      <button type="button" class="btn btn-ghost" data-action="export-txt" disabled title="Download as .txt">
+        <FileText size={16} aria-hidden="true" /> TXT
+      </button>
+      <button type="button" class="btn btn-ghost" data-action="export-csv" disabled title="Download as .csv">
+        <FileSpreadsheet size={16} aria-hidden="true" /> CSV
+      </button>
+      <button type="button" class="btn btn-ghost" data-action="share" disabled>
+        <Link size={16} aria-hidden="true" /> Share link
+      </button>
+    </div>
+  </div>
+
+  <p
+    class="bg-brand-50 text-brand-800 mt-4 rounded-2xl px-4 py-2 text-sm font-medium"
+    role="status"
+    aria-live="polite"
+    data-status
+    hidden
+  >
+  </p>
+
+  <div class="mt-5 flex flex-1 flex-col items-center justify-center py-10 text-center" data-empty>
+    <div class="relative mb-5 h-20 w-28" aria-hidden="true">
+      <span class="bg-brand-100 absolute top-2 left-0 h-16 w-16 rounded-full"></span>
+      <span class="bg-coral-100 absolute top-2 left-12 h-16 w-16 rounded-full"></span>
+      <span class="text-brand-600 absolute inset-0 grid place-items-center">
+        <UsersRound size={30} />
+      </span>
+    </div>
+    <p class="font-semibold">No {unitPlural} yet</p>
+    <p class="text-muted mt-1 max-w-xs text-sm">
+      Paste your names, choose how to split them and press Generate. Everything happens in your browser.
+    </p>
+  </div>
+
+  <ol class="mt-5 grid gap-4 sm:grid-cols-2" data-team-list hidden></ol>
+
+  <template data-team-template>
+    <li class="border-line rounded-3xl border bg-white p-4" data-team>
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <h3 class="flex min-w-0 items-center gap-2 font-bold">
+          <span class="h-3 w-3 shrink-0 rounded-full" data-team-dot></span>
+          <span class="truncate" data-team-name></span>
+          <span class="text-muted rounded-full px-2 py-0.5 text-xs font-semibold" data-team-count></span>
+        </h3>
+        <button type="button" class="btn btn-ghost px-2 py-1.5 text-xs" data-action="copy-team">
+          <Copy size={14} aria-hidden="true" /> Copy
+        </button>
+      </div>
+      <ul class="space-y-1.5" data-team-members></ul>
+    </li>
+  </template>
+
+  <template data-captain-template>
+    <span class="bg-coral-50 text-coral-600 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
+      <Crown size={12} aria-hidden="true" /> Captain
+    </span>
+  </template>
+</section>

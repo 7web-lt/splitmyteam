@@ -1,0 +1,39 @@
+---
+import Eraser from '@lucide/astro/icons/eraser';
+import Sparkles from '@lucide/astro/icons/sparkles';
+
+interface Props {
+  placeholder?: string;
+}
+
+const { placeholder = 'Anna\nBen\nCara\nDan\nEve' } = Astro.props;
+---
+
+<div class="space-y-1.5">
+  <div class="flex items-end justify-between gap-3">
+    <label for="names" class="field-label">Names <span class="text-muted font-normal">(one per line)</span></label>
+    <span
+      data-count
+      class="bg-brand-50 text-brand-700 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap"
+      aria-live="polite">0 participants detected</span
+    >
+  </div>
+  <textarea
+    id="names"
+    name="names"
+    rows="5"
+    class="input min-h-32 resize-y leading-7"
+    placeholder={placeholder}
+    spellcheck="false"
+    autocomplete="off"
+    aria-describedby="names-error"></textarea>
+  <p id="names-error" class="text-coral-600 text-sm font-medium" data-error="names" hidden></p>
+  <div class="-ml-2 flex flex-wrap gap-1">
+    <button type="button" class="btn btn-ghost py-1.5" data-action="sample">
+      <Sparkles size={16} aria-hidden="true" /> Try sample names
+    </button>
+    <button type="button" class="btn btn-ghost py-1.5" data-action="clear">
+      <Eraser size={16} aria-hidden="true" /> Clear
+    </button>
+  </div>
+</div>

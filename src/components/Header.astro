@@ -1,0 +1,35 @@
+---
+import { NAV_LINKS, SITE_NAME } from '../site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-canvas/80 z-20 backdrop-blur lg:sticky lg:top-0">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight" aria-label={`${SITE_NAME} home`}>
+      <span class="relative inline-flex h-7 w-11 items-center" aria-hidden="true">
+        <span class="bg-brand-600 absolute left-0 h-7 w-7 rounded-full"></span>
+        <span class="bg-coral-500/90 absolute left-4 h-7 w-7 rounded-full"></span>
+        <span class="absolute left-2.5 h-2 w-2 rounded-full bg-white"></span>
+      </span>
+      <span>Split<span class="text-brand-600">My</span>Team</span>
+    </a>
+    <nav aria-label="Main" class="-mx-1 max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul class="flex gap-1 rounded-2xl bg-white p-1 text-sm font-medium shadow-soft">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={currentPath === link.href ? 'page' : undefined}
+                class="text-muted hover:text-brand-700 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700 block rounded-xl px-3 py-1.5 whitespace-nowrap transition"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
