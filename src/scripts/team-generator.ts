@@ -284,6 +284,10 @@ export function initTeamGenerator(root: HTMLElement): void {
       case 'share': {
         if (!draw) return;
         const hash = encodeShareHash(draw);
+        if (!decodeShareHash(hash)) {
+          showStatus('These teams are too large for a share link. Use Copy all or Export instead.');
+          break;
+        }
         history.replaceState(null, '', location.pathname + location.search + hash);
         const copied = await copyText(location.href);
         showStatus(copied ? 'Share link copied. Anyone with the link sees these exact teams.' : 'Link added to the address bar.');
