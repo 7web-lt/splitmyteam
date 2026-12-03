@@ -1,6 +1,6 @@
 import { track } from '../utils/analytics';
 import { formatTeamText, formatTeamsCsv, formatTeamsText } from '../utils/format';
-import { decodeShareHash, encodeShareHash } from '../utils/share';
+import { decodeShareHash, encodeShareHash, type SharedState } from '../utils/share';
 import { generateTeams, teamSizes, type Team } from '../utils/teams';
 import {
   parseAvoidGroups,
@@ -86,6 +86,8 @@ export function initTeamGenerator(root: HTMLElement): void {
   };
 
   let teams: Team[] = [];
+  /** The settings that produced the current teams, used for share links. */
+  let draw: SharedState | null = null;
   let statusTimer: number | undefined;
 
   const mode = (): SplitMode => ((form.elements.namedItem('mode') as RadioNodeList).value === 'size' ? 'size' : 'teams');
@@ -176,6 +178,7 @@ export function initTeamGenerator(root: HTMLElement): void {
 
   function resetResults(): void {
     teams = [];
+    draw = null;
     list.replaceChildren();
     list.hidden = true;
     empty.hidden = false;
@@ -211,6 +214,7 @@ export function initTeamGenerator(root: HTMLElement): void {
 
     clearErrors();
     render(result.teams);
+    draw = { teams: result.teams, mode: mode(), value, captains: captainsInput.checked, avoid: avoidInput.value };
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     showStatus(event === 'teams_shuffle' ? `${unitTitle}s shuffled.` : `${settings.teamCount} ${unit}s created.`);
     track(event, { participants: names.length, teams: settings.teamCount, mode: mode(), captains: captainsInput.checked ? 1 : 0, rules: avoid.groups.length });
@@ -278,13 +282,8 @@ export function initTeamGenerator(root: HTMLElement): void {
         track('teams_export', { format: 'csv' });
         break;
       case 'share': {
-        const hash = encodeShareHash({
-          teams,
-          mode: mode(),
-          value: Number(valueInput.value),
-          captains: captainsInput.checked,
-          avoid: avoidInput.value,
-        });
+        if (!draw) return;
+        const hash = encodeShareHash(draw);
         history.replaceState(null, '', location.pathname + location.search + hash);
         const copied = await copyText(location.href);
         showStatus(copied ? 'Share link copied. Anyone with the link sees these exact teams.' : 'Link added to the address bar.');
@@ -303,6 +302,7 @@ export function initTeamGenerator(root: HTMLElement): void {
     avoidInput.value = shared.avoid;
     if (shared.avoid.trim()) avoidDetails.open = true;
     render(shared.teams);
+    draw = shared;
     showStatus(`Showing shared ${unit}s. Press Shuffle to make new ones.`);
   }
 
