@@ -1,0 +1,117 @@
+---
+import Minus from '@lucide/astro/icons/minus';
+import Plus from '@lucide/astro/icons/plus';
+import Shuffle from '@lucide/astro/icons/shuffle';
+import NameInput from './NameInput.astro';
+import TeamResults from './TeamResults.astro';
+
+interface Props {
+  unit?: 'team' | 'group';
+  defaultCount?: number;
+}
+
+const { unit = 'team', defaultCount = 2 } = Astro.props;
+const unitTitle = unit === 'team' ? 'Team' : 'Group';
+const unitPlural = `${unit}s`;
+---
+
+<div
+  class="grid items-stretch gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+  data-team-generator
+  data-unit={unit}
+  data-unit-title={unitTitle}
+>
+  <form class="card space-y-4 p-5 sm:p-6" novalidate data-form aria-label={`${unitTitle} generator`}>
+    <NameInput />
+
+    <div role="group" aria-labelledby="split-label">
+      <div class="mb-2 flex items-baseline justify-between gap-3">
+        <span id="split-label" class="field-label">Split by</span>
+        <span id="split-preview" class="text-brand-700 text-right text-xs font-semibold" data-preview></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="bg-canvas grid min-w-0 flex-1 basis-full grid-cols-2 sm:basis-0 gap-1 rounded-2xl p-1 text-sm font-semibold">
+          <label
+            class="has-checked:text-brand-700 text-muted has-focus-visible:ring-coral-400 has-checked:shadow-soft cursor-pointer rounded-xl px-2 py-2 text-center whitespace-nowrap transition has-checked:bg-white has-focus-visible:ring-2"
+          >
+            <input type="radio" name="mode" value="teams" class="sr-only" checked />
+            No. of {unitPlural}
+          </label>
+          <label
+            class="has-checked:text-brand-700 text-muted has-focus-visible:ring-coral-400 has-checked:shadow-soft cursor-pointer rounded-xl px-2 py-2 text-center whitespace-nowrap transition has-checked:bg-white has-focus-visible:ring-2"
+          >
+            <input type="radio" name="mode" value="size" class="sr-only" />
+            People per {unit}
+          </label>
+        </div>
+        <label for="split-value" class="sr-only" data-value-label>Number of {unitPlural}</label>
+        <div class="border-line bg-canvas/60 flex items-center rounded-2xl border">
+          <button type="button" class="btn btn-ghost rounded-xl px-2.5" data-action="decrement" aria-label="Decrease">
+            <Minus size={16} aria-hidden="true" />
+          </button>
+          <input
+            id="split-value"
+            name="value"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="500"
+            step="1"
+            value={defaultCount}
+            class="w-12 [appearance:textfield] bg-transparent py-2 text-center text-lg font-bold focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+            aria-describedby="value-error split-preview"
+          />
+          <button type="button" class="btn btn-ghost rounded-xl px-2.5" data-action="increment" aria-label="Increase">
+            <Plus size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <p id="value-error" class="text-coral-600 mt-1.5 text-sm font-medium" data-error="value" hidden></p>
+    </div>
+
+    <div class="flex flex-wrap items-start gap-2">
+      <label
+        class="bg-canvas/70 has-checked:bg-brand-50 has-checked:text-brand-700 flex cursor-pointer items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold"
+      >
+        <input type="checkbox" name="captains" class="accent-brand-600 h-4 w-4" />
+        Random captains
+      </label>
+
+      <details class="group bg-canvas/70 min-w-[13rem] flex-1 rounded-2xl px-4 py-2.5 open:basis-full" data-avoid-details>
+        <summary class="cursor-pointer text-sm font-semibold">
+          Keep people apart
+        </summary>
+        <div class="mt-3 space-y-2">
+          <label for="avoid" class="text-muted block text-sm">
+            One rule per line. People on the same line will be placed in different {unitPlural}.
+          </label>
+          <textarea
+            id="avoid"
+            name="avoid"
+            rows="3"
+            class="input text-sm"
+            placeholder={'Anna, Ben\nCara, Dan, Eve'}
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="avoid-error"></textarea>
+          <p id="avoid-error" class="text-coral-600 text-sm font-medium" data-error="avoid" hidden></p>
+        </div>
+      </details>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-full py-3.5 text-base">
+      <Shuffle size={18} aria-hidden="true" /> Generate {unitPlural}
+    </button>
+    <noscript>
+      <p class="text-coral-600 text-sm">The {unit} generator needs JavaScript. Please enable it in your browser.</p>
+    </noscript>
+  </form>
+
+  <TeamResults unitPlural={unitPlural} />
+</div>
+
+<script>
+  import { initTeamGenerator } from '../scripts/team-generator';
+
+  document.querySelectorAll<HTMLElement>('[data-team-generator]').forEach(initTeamGenerator);
+</script>

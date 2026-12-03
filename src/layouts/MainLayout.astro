@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { FOOTER_LINKS, SITE_NAME } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  structuredData?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, structuredData = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
+const siteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {siteVerification && <meta name="google-site-verification" content={siteVerification} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#5b3cc4" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body class="flex min-h-screen flex-col font-sans">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2"
+      >Skip to content</a
+    >
+    <Header />
+
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-16 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="border-line border-t bg-white/60">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <nav aria-label="Footer">
+          <ul class="flex flex-wrap gap-x-5 gap-y-2">
+            {
+              FOOTER_LINKS.map((link) => (
+                <li>
+                  <a href={link.href} class="text-muted hover:text-brand-700">
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <p class="text-muted">© {year} {SITE_NAME}. Names never leave your browser.</p>
+      </div>
+    </footer>
+  </body>
+</html>

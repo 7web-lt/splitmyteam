@@ -1,0 +1,92 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import TeamGenerator from '../components/TeamGenerator.astro';
+import FAQ from '../components/FAQ.astro';
+import { faqStructuredData, webAppStructuredData, type FaqItem } from '../site';
+
+const title = 'Split Into Teams – Divide Players Into Fair Teams Online | SplitMyTeam';
+const description =
+  'Split a group into teams in seconds. Divide players into 2, 3, 4 or more teams, pick random captains and keep rivals apart. Free online team maker.';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'How do I split a group into 2 teams?',
+    answer:
+      'Paste the names, keep “Number of teams” at 2 and press Generate. With an odd number of people, one team gets one extra player.',
+  },
+  {
+    question: 'How can I make teams fair by skill?',
+    answer:
+      'List your strongest players on one “Keep people apart” line. They will be spread across different teams, while everyone else is distributed at random.',
+  },
+  {
+    question: 'What if I have too many players for my team size?',
+    answer:
+      'Choose “People per team” and the generator adds as many teams as needed. Extra players are spread out so teams differ by at most one person.',
+  },
+  {
+    question: 'Can I share the teams with the players?',
+    answer:
+      'Yes. Press Share link and send it to your group chat. Everyone who opens it sees exactly the same teams, so nobody can claim the draw was rigged.',
+  },
+];
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  structuredData={[webAppStructuredData('Split Into Teams', Astro.url.href, description), faqStructuredData(faqItems)]}
+>
+  <div class="mb-4 max-w-4xl">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Split Into <span class="text-brand-600">Teams</span>
+    </h1>
+    <p class="text-muted mt-1.5">
+      Divide players into fair teams for sports, games and tournaments – with random captains and “keep apart” rules.
+    </p>
+  </div>
+
+  <TeamGenerator unit="team" defaultCount={2} />
+
+  <article class="content mt-14">
+    <h2>How to divide players into teams fairly</h2>
+    <p>
+      A random draw is the quickest way to end the “who picks first” argument. To make the result fair as well as
+      random:
+    </p>
+    <ol>
+      <li>Write the strongest players on one <strong>Keep people apart</strong> line so they land on different sides.</li>
+      <li>Do the same for goalkeepers or other key positions.</li>
+      <li>Turn on <strong>random captains</strong> so each team has someone to organise it.</li>
+      <li>Press Generate, then <strong>Share link</strong> so everyone sees the same result.</li>
+    </ol>
+
+    <h2>Common team splits</h2>
+    <table>
+      <thead>
+        <tr><th>Game</th><th>Players</th><th>Suggested setting</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Five-a-side football</td><td>10–15</td><td>5 people per team</td></tr>
+        <tr><td>Basketball 3×3</td><td>9–12</td><td>3 people per team</td></tr>
+        <tr><td>Volleyball</td><td>12</td><td>2 teams</td></tr>
+        <tr><td>Pub quiz</td><td>20–40</td><td>4–6 people per team</td></tr>
+        <tr><td>Board games night</td><td>8–16</td><td>2–4 teams</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Running a tournament or league night</h2>
+    <p>
+      For a round-robin evening, split everyone into 3 or 4 teams of the same size, download the CSV and keep it as the
+      official roster. Next week, press Shuffle to mix the teams again so everyone plays with new people.
+    </p>
+    <h2>Splitting teams at work</h2>
+    <p>
+      Hackathons, team-building games and innovation days all work better with mixed teams. Paste the attendee list,
+      keep people from the same department apart and let the generator do the rest. For classes and workshops see the
+      <a href="/random-group-generator/">random group generator</a>.
+    </p>
+
+    <FAQ items={faqItems} />
+  </article>
+</MainLayout>

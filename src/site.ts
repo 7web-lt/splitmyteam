@@ -1,0 +1,42 @@
+export const SITE_NAME = 'SplitMyTeam';
+export const SITE_TAGLINE = 'Random team generator';
+
+export const NAV_LINKS = [
+  { href: '/', label: 'Team generator' },
+  { href: '/random-group-generator/', label: 'Group generator' },
+  { href: '/split-into-teams/', label: 'Split into teams' },
+] as const;
+
+export const FOOTER_LINKS = [
+  ...NAV_LINKS,
+  { href: '/about/', label: 'About' },
+  { href: '/privacy-policy/', label: 'Privacy policy' },
+] as const;
+
+export type FaqItem = { question: string; answer: string };
+
+export function faqStructuredData(items: readonly FaqItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
+export function webAppStructuredData(name: string, url: string | undefined, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name,
+    url,
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+}

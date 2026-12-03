@@ -1,0 +1,21 @@
+---
+interface Props {
+  slot?: string;
+}
+
+// Reserved space for a future ad unit; hidden unless PUBLIC_SHOW_AD_SLOTS=true.
+const { slot = 'default' } = Astro.props;
+const enabled = import.meta.env.PUBLIC_SHOW_AD_SLOTS === 'true';
+---
+
+{
+  enabled && (
+    <aside
+      class="border-line text-muted mx-auto my-10 grid min-h-[100px] max-w-3xl place-items-center rounded-3xl border-2 border-dashed text-xs tracking-widest uppercase"
+      data-ad-slot={slot}
+      aria-label="Advertisement"
+    >
+      Ad space
+    </aside>
+  )
+}

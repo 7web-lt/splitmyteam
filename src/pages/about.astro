@@ -1,0 +1,28 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="About SplitMyTeam – Free Random Team Generator"
+  description="SplitMyTeam is a free, privacy-friendly random team generator for teachers, coaches, organisers and friends."
+>
+  <article class="content">
+    <h1 class="text-3xl font-extrabold tracking-tight">About SplitMyTeam</h1>
+    <p>
+      SplitMyTeam is a small, fast tool that does one job well: split a list of names into fair, random teams or
+      groups. It is free, needs no sign-up and works on phones, tablets and laptops.
+    </p>
+    <h2>How it works</h2>
+    <ul>
+      <li>Names are shuffled with the Fisher–Yates algorithm and your browser’s cryptographic random number generator.</li>
+      <li>Team sizes are balanced: they never differ by more than one person.</li>
+      <li>“Keep apart” rules are applied before the remaining people are placed at random.</li>
+      <li>Everything runs in your browser – names are not sent to our server.</li>
+    </ul>
+    <h2>Feedback</h2>
+    <p>
+      Have an idea for a feature? We plan to add saved lists, skill-based balancing and a dark mode. Suggestions are
+      welcome.
+    </p>
+  </article>
+</MainLayout>

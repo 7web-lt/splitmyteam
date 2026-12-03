@@ -1,0 +1,32 @@
+---
+import type { FaqItem } from '../site';
+
+interface Props {
+  heading?: string;
+  items: readonly FaqItem[];
+}
+
+const { heading = 'Frequently asked questions', items } = Astro.props;
+---
+
+<section aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{heading}</h2>
+  <div class="not-prose mt-4 space-y-3">
+    {
+      items.map((item) => (
+        <details class="group card px-5 py-4 open:shadow-float">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+            {item.question}
+            <span
+              class="bg-brand-50 text-brand-600 grid h-7 w-7 shrink-0 place-items-center rounded-full text-lg leading-none transition group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p class="text-ink/80 mt-3 mb-0">{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
