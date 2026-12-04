@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
-import { FOOTER_LINKS, SITE_NAME } from '../site';
+import { FOOTER_LINKS, GOOGLE_SITE_VERIFICATION, SITE_NAME } from '../site';
 
 interface Props {
   title: string;
@@ -13,7 +13,7 @@ interface Props {
 const { title, description, structuredData = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
-const siteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const siteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || GOOGLE_SITE_VERIFICATION;
 const year = new Date().getFullYear();
 ---
 

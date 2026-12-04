@@ -64,7 +64,8 @@ npm run preview    # serve dist/
 2. Build variables: `SITE_URL=https://splitmyteam.com` (canonical URLs, sitemap, robots, OG; this is the default).
 3. Production branch: `main`. Pull requests get preview builds.
 4. Settings → Domains & Routes → add the custom domain.
-5. Google Search Console: set `PUBLIC_GOOGLE_SITE_VERIFICATION` (adds the meta tag) or verify via DNS, then submit
+5. Google Search Console: the verification meta tag comes from `GOOGLE_SITE_VERIFICATION` in `src/site.ts`
+   (override with `PUBLIC_GOOGLE_SITE_VERIFICATION`). Keep it after verifying, then submit
    `https://splitmyteam.com/sitemap-index.xml`.
 
 ## Analytics and ads
