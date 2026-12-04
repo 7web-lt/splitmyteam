@@ -1,5 +1,6 @@
 export const SITE_NAME = 'SplitMyTeam';
 export const SITE_TAGLINE = 'Random team generator';
+export const ADSENSE_CLIENT = 'ca-pub-7495009661824903';
 export const GOOGLE_SITE_VERIFICATION = 'kce_rIr7UoW9QBpHiR3RkZ3k2UXi92sM8IwXngGGPVs';
 
 export const NAV_LINKS = [
