@@ -1,4 +1,5 @@
 import { track } from '../utils/analytics';
+import { copyText } from '../utils/clipboard';
 import { formatTeamText, formatTeamsCsv, formatTeamsText } from '../utils/format';
 import { decodeShareHash, encodeShareHash, type SharedState } from '../utils/share';
 import { generateTeams, teamSizes, type Team } from '../utils/teams';
@@ -25,24 +26,6 @@ function describeSizes(sizes: number[], unit: string): string {
     .sort((a, b) => b[0] - a[0])
     .map(([size, count]) => `${count} ${unit}${count === 1 ? '' : 's'} of ${size}`)
     .join(' + ');
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.append(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    area.remove();
-    return ok;
-  }
 }
 
 function download(filename: string, content: string, type: string): void {

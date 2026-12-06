@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import TeamGenerator from '../components/TeamGenerator.astro';
+import ShareCard from '../components/ShareCard.astro';
 import FAQ from '../components/FAQ.astro';
 import AdPlaceholder from '../components/AdPlaceholder.astro';
 import { SITE_NAME, faqStructuredData, webAppStructuredData, type FaqItem } from '../site';
@@ -59,6 +60,8 @@ const faqItems: FaqItem[] = [
   <TeamGenerator unit="team" defaultCount={2} />
 
   <AdPlaceholder slot="home-below-tool" />
+
+  <ShareCard linkText="Random Team Generator" shareText="Free random team generator – split names into fair teams in one click" />
 
   <article class="content mt-14">
     <h2>How to use the random team generator</h2>

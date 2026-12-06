@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import TeamGenerator from '../components/TeamGenerator.astro';
+import ShareCard from '../components/ShareCard.astro';
 import FAQ from '../components/FAQ.astro';
 import { faqStructuredData, webAppStructuredData, type FaqItem } from '../site';
 
@@ -47,6 +48,8 @@ const faqItems: FaqItem[] = [
   </div>
 
   <TeamGenerator unit="team" defaultCount={2} />
+
+  <ShareCard linkText="Split Into Teams" shareText="Split players into fair random teams for sports and games – free" />
 
   <article class="content mt-14">
     <h2>How to divide players into teams fairly</h2>

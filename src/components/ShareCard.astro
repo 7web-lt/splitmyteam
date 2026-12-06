@@ -1,0 +1,140 @@
+---
+import { SITE_NAME, TRUSTPILOT_REVIEW_URL } from '../site';
+
+interface Props {
+  /** Anchor text for the "link to us" snippet, e.g. the page's tool name. */
+  linkText: string;
+  /** Short text used by networks that show a title next to the link. */
+  shareText: string;
+}
+
+const { linkText, shareText } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL('/og-image.png', Astro.site).href;
+const url = encodeURIComponent(pageUrl);
+const text = encodeURIComponent(shareText);
+const embedCode = `<a href="${pageUrl}" target="_blank">${linkText}</a>`;
+
+const networks = [
+  {
+    name: 'Facebook',
+    color: '#1877f2',
+    href: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+    path: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
+  },
+  {
+    name: 'X',
+    color: '#000000',
+    href: `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+    path: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+  },
+  {
+    name: 'Reddit',
+    color: '#ff4500',
+    href: `https://www.reddit.com/submit?url=${url}&title=${text}`,
+    path: 'M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.870-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.640-1.365v-.01c0-1.663 1.263-3.034 2.880-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.770.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.330 0 2.470-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z',
+  },
+  {
+    name: 'LinkedIn',
+    color: '#0a66c2',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+    path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+  },
+  {
+    name: 'Pinterest',
+    color: '#e60023',
+    href: `https://www.pinterest.com/pin/create/button/?url=${url}&media=${encodeURIComponent(imageUrl)}&description=${text}`,
+    path: 'M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z',
+  },
+];
+
+const starPath = 'M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z';
+---
+
+<section class="mx-auto mt-12 max-w-4xl" aria-labelledby="share-title" data-share-card>
+  <h2 id="share-title" class="text-xl font-bold tracking-tight">Did {SITE_NAME} help you today? Please share.</h2>
+  <div class="card mt-4 px-5 py-7 text-center sm:px-10">
+    <ul class="flex flex-wrap justify-center gap-3 sm:gap-4">
+      {
+        networks.map((network) => (
+          <li>
+            <a
+              href={network.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="grid h-12 w-12 place-items-center rounded-full text-white shadow-soft transition hover:-translate-y-0.5 hover:opacity-90 sm:h-14 sm:w-14"
+              style={`background-color: ${network.color}`}
+              aria-label={`Share on ${network.name}`}
+              title={`Share on ${network.name}`}
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" aria-hidden="true">
+                <path d={network.path} />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 text-lg">Leave us a review on Trustpilot</p>
+    <a
+      href={TRUSTPILOT_REVIEW_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-2 inline-flex flex-col items-center gap-1 rounded-xl p-1 transition hover:opacity-85"
+      aria-label="Review SplitMyTeam on Trustpilot"
+    >
+      <span class="text-ink flex items-center gap-1 text-sm font-semibold">
+        <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#00b67a]" fill="currentColor" aria-hidden="true">
+          <path d={starPath} />
+        </svg>
+        Trustpilot
+      </span>
+      <span class="flex gap-0.5" aria-hidden="true">
+        {
+          Array.from({ length: 5 }, () => (
+            <span class="grid h-8 w-8 place-items-center bg-[#00b67a] text-white">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                <path d={starPath} />
+              </svg>
+            </span>
+          ))
+        }
+      </span>
+    </a>
+
+    <div class="text-muted mt-6 flex items-center gap-4 text-sm">
+      <span class="bg-line h-px flex-1"></span>
+      Or link to us
+      <span class="bg-line h-px flex-1"></span>
+    </div>
+    <div class="mt-4 flex overflow-hidden rounded-2xl border border-line bg-canvas/60 text-left">
+      <label for="embed-code" class="sr-only">HTML code to link to {SITE_NAME}</label>
+      <input
+        id="embed-code"
+        type="text"
+        readonly
+        value={embedCode}
+        class="text-ink min-w-0 flex-1 bg-transparent px-4 py-3 font-mono text-sm focus:outline-none"
+        data-embed-code
+      />
+      <button type="button" class="btn btn-primary shrink-0 rounded-none px-5" data-copy-embed>Copy</button>
+    </div>
+    <p class="text-muted mt-2 min-h-5 text-sm" role="status" data-share-status></p>
+  </div>
+</section>
+
+<script>
+  import { copyText } from '../utils/clipboard';
+
+  document.querySelectorAll<HTMLElement>('[data-share-card]').forEach((card) => {
+    const input = card.querySelector<HTMLInputElement>('[data-embed-code]')!;
+    const button = card.querySelector<HTMLButtonElement>('[data-copy-embed]')!;
+    const status = card.querySelector<HTMLElement>('[data-share-status]')!;
+    input.addEventListener('focus', () => input.select());
+    button.addEventListener('click', async () => {
+      const copied = await copyText(input.value);
+      status.textContent = copied ? 'Link code copied – thank you!' : 'Select the code and copy it manually.';
+    });
+  });
+</script>
