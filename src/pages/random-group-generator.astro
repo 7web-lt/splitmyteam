@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import TeamGenerator from '../components/TeamGenerator.astro';
+import ShareCard from '../components/ShareCard.astro';
 import FAQ from '../components/FAQ.astro';
 import { faqStructuredData, webAppStructuredData, type FaqItem } from '../site';
 
@@ -47,6 +48,8 @@ const faqItems: FaqItem[] = [
   </div>
 
   <TeamGenerator unit="group" defaultCount={4} />
+
+  <ShareCard linkText="Random Group Generator" shareText="Free random group generator for classrooms, workshops and meetings" />
 
   <article class="content mt-14">
     <h2>Random groups for the classroom</h2>
