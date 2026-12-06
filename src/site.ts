@@ -2,6 +2,7 @@ export const SITE_NAME = 'SplitMyTeam';
 export const SITE_TAGLINE = 'Random team generator';
 export const ADSENSE_CLIENT = 'ca-pub-7495009661824903';
 export const GOOGLE_SITE_VERIFICATION = 'kce_rIr7UoW9QBpHiR3RkZ3k2UXi92sM8IwXngGGPVs';
+export const TRUSTPILOT_VERIFICATION = 'c5c0e8e9-f637-4a00-988b-38ab5c76a989';
 export const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/splitmyteam.com';
 
 export const NAV_LINKS = [
