@@ -21,7 +21,11 @@ const currentPath = Astro.url.pathname;
             <li>
               <a
                 href={link.href}
-                aria-current={currentPath === link.href ? 'page' : undefined}
+                aria-current={
+                  currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                    ? 'page'
+                    : undefined
+                }
                 class="text-muted hover:text-brand-700 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700 block rounded-xl px-3 py-1.5 whitespace-nowrap transition"
               >
                 {link.label}

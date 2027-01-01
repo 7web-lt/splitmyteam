@@ -1,0 +1,47 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { BLOG_POSTS, SITE_NAME } from '../../site';
+
+const title = `Blog – Team Splitting Guides & Tips | ${SITE_NAME}`;
+const description =
+  'Practical guides on splitting uneven numbers into fair teams, running random draws, and organising group activities.';
+---
+
+<MainLayout title={title} description={description}>
+  <div class="mx-auto max-w-3xl">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        SplitMyTeam <span class="text-brand-600">Blog</span>
+      </h1>
+      <p class="text-muted mt-2">
+        Practical guides on splitting uneven groups fairly, running random draws, and keeping activities balanced.
+      </p>
+    </div>
+
+    <div class="grid gap-6">
+      {
+        BLOG_POSTS.map((post) => (
+          <article class="card overflow-hidden transition hover:shadow-float">
+            <a href={`/blog/${post.slug}/`} class="block">
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                width={post.coverWidth}
+                height={post.coverHeight}
+                class="aspect-video w-full object-cover"
+              />
+              <div class="p-6">
+                <time datetime={post.publishedAt} class="text-muted text-sm">
+                  {post.publishedLabel}
+                </time>
+                <h2 class="text-ink mt-1 text-xl font-bold tracking-tight sm:text-2xl">{post.title}</h2>
+                <p class="text-ink/80 mt-2 leading-relaxed">{post.description}</p>
+                <span class="text-brand-600 mt-4 inline-block text-sm font-semibold">Read article →</span>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</MainLayout>
