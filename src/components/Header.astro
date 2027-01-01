@@ -14,15 +14,19 @@ const currentPath = Astro.url.pathname;
       </span>
       <span>Split<span class="text-brand-600">My</span>Team</span>
     </a>
-    <nav aria-label="Main" class="-mx-1 max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <ul class="flex gap-1 rounded-2xl bg-white p-1 text-sm font-medium shadow-soft">
+    <nav aria-label="Main" class="max-w-full">
+      <ul class="flex flex-wrap gap-1 rounded-2xl bg-white p-1 text-xs font-medium shadow-soft sm:text-sm">
         {
           NAV_LINKS.map((link) => (
             <li>
               <a
                 href={link.href}
-                aria-current={currentPath === link.href ? 'page' : undefined}
-                class="text-muted hover:text-brand-700 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700 block rounded-xl px-3 py-1.5 whitespace-nowrap transition"
+                aria-current={
+                  currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                    ? 'page'
+                    : undefined
+                }
+                class="text-muted hover:text-brand-700 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700 block rounded-xl px-2.5 py-1.5 whitespace-nowrap transition sm:px-3"
               >
                 {link.label}
               </a>

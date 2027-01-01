@@ -1,0 +1,306 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import {
+  articleStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+  type FaqItem,
+} from '../../site';
+
+const title = 'Even team generator: how to split uneven numbers fairly';
+const description =
+  'See how an even team generator handles numbers that don’t divide: simple steps, a table of team sizes, and ways to keep a team that is one short fair.';
+const publishedAt = '2027-01-01';
+const coverImage = '/images/blog/even-team-generator-split-uneven-numbers.png';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const siteUrl = new URL('/', Astro.site).href;
+const blogUrl = new URL('/blog/', Astro.site).href;
+const coverUrl = new URL(coverImage, Astro.site).href;
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Can a random team generator make equal teams with no one left out?',
+    answer:
+      'Yes. The names are shuffled and shared out across every team, including the remainder. If the total divides exactly, all teams are the same size. If it does not, some teams have one extra person. Everyone on the list gets a place, so check that the list is complete before you start.',
+  },
+  {
+    question: 'What happens if I have an odd number of people and two teams?',
+    answer:
+      'One team gets one more person. With 15 people, the teams are 8 and 7. In sports, the larger side can rotate a substitute so the numbers in play stay equal. In a quiz, the difference can usually stand. If it bothers people, ask one person to keep score and rotate that role between rounds.',
+  },
+  {
+    question: 'Who should go in the smaller team?',
+    answer:
+      'Nobody in particular. Let the draw decide, because choosing by hand brings back the argument you were trying to avoid. If you run several rounds, reshuffle between them. The smaller team will then not always be the same people. If ability matters, keep the strongest players apart before you draw.',
+  },
+  {
+    question: 'Is it better to have one larger team or one smaller team?',
+    answer:
+      'It depends on the task. Smaller teams give each person more to do, which suits discussions and practical work. Larger teams cope better if somebody leaves early. If equipment or space is limited, choose fewer teams with an extra person in some of them. Otherwise, add a team and let some run one short.',
+  },
+];
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  ogType="article"
+  ogImage={coverImage}
+  ogImageWidth={1536}
+  ogImageHeight={864}
+  publishedTime={publishedAt}
+  structuredData={[
+    articleStructuredData({
+      title,
+      description,
+      url: canonicalUrl,
+      image: coverUrl,
+      datePublished: publishedAt,
+      siteUrl,
+    }),
+    faqStructuredData(faqItems),
+    breadcrumbStructuredData([
+      { name: 'Home', url: siteUrl },
+      { name: 'Blog', url: blogUrl },
+      { name: title, url: canonicalUrl },
+    ]),
+  ]}
+>
+  <article class="content">
+    <nav aria-label="Breadcrumb" class="text-muted mb-4 flex flex-wrap items-center gap-2 text-sm">
+      <a href="/" class="no-underline hover:underline">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/" class="no-underline hover:underline">Blog</a>
+    </nav>
+
+    <figure class="card mb-8 overflow-hidden">
+      <img
+        src={coverImage}
+        alt="Even team generator: how to split uneven numbers fairly"
+        width="1536"
+        height="864"
+        class="aspect-video w-full object-cover"
+      />
+    </figure>
+
+    <header class="mb-6">
+      <time datetime={publishedAt} class="text-muted text-sm">January 1, 2027</time>
+      <h1 class="text-ink mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Even team generator: how to split uneven numbers fairly
+      </h1>
+    </header>
+
+    <p>
+      An even team generator splits a list of names into teams whose sizes differ by one person at most. When the
+      numbers do not divide, the extra people are spread across the teams, one each. So 11 people in 3 teams become
+      teams of 4, 4 and 3, and nobody is left standing at the side.
+    </p>
+    <p>
+      The arithmetic takes a few seconds. The harder part is deciding who goes where, and what to do about the team
+      that is one short.
+    </p>
+
+    <h2>How do you split people evenly when the numbers don’t divide?</h2>
+    <p>
+      Divide the number of people by the number of teams, then hand out the remainder one person at a time. No team
+      should end up more than one person larger than any other.
+    </p>
+    <ol>
+      <li><strong>Count the people.</strong> Use the number who turned up, not the number who signed up.</li>
+      <li><strong>Divide by the number of teams.</strong> The whole number is the minimum size of each team.</li>
+      <li><strong>Look at the remainder.</strong> That is how many teams get one extra person.</li>
+    </ol>
+    <p>
+      Take 17 people and 4 teams. 17 divided by 4 is 4, with 1 left over. One team has 5 people and the other three have
+      4.
+    </p>
+    <p>
+      The remainder is always smaller than the number of teams. That means there is always a team with room for each
+      extra person, so no one is left out.
+    </p>
+    <p>Here are some common awkward numbers.</p>
+    <table>
+      <thead>
+        <tr><th>People</th><th>Teams</th><th>Team sizes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>7</td><td>2</td><td>4 and 3</td></tr>
+        <tr><td>11</td><td>3</td><td>4, 4 and 3</td></tr>
+        <tr><td>13</td><td>4</td><td>4, 3, 3 and 3</td></tr>
+        <tr><td>17</td><td>4</td><td>5, 4, 4 and 4</td></tr>
+        <tr><td>22</td><td>5</td><td>5, 5, 4, 4 and 4</td></tr>
+        <tr><td>23</td><td>6</td><td>Five teams of 4 and one of 3</td></tr>
+        <tr><td>29</td><td>8</td><td>Five teams of 4 and three of 3</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The common mistake is to fill teams to a fixed size and put whoever remains in a team of their own. With 13
+      people in teams of 4, that leaves one person alone. Spreading the remainder gives 4, 3, 3 and 3 instead.
+    </p>
+
+    <h2>Should you choose the number of teams or the team size?</h2>
+    <p>
+      Choose the number of teams when the space or the format is fixed. Choose the team size when the task is fixed.
+    </p>
+    <p>
+      Two halves of a pitch need two teams, however many players arrive. Five tables at a quiz need five teams. In both
+      cases the number of teams comes first and the sizes follow.
+    </p>
+    <p>
+      A task works the other way round. If a lab bench holds 3 students, or a discussion works with 4 people, start
+      from the size. The number of teams follows from that.
+    </p>
+    <p>When the size does not divide neatly, decide which way to bend before you split. There are two options:</p>
+    <ul>
+      <li>
+        <strong>Go slightly smaller.</strong> Add one more team, and some teams run one person short of the target.
+        This suits discussions and practical work, where everyone needs a turn.
+      </li>
+      <li>
+        <strong>Go slightly larger.</strong> Use one team fewer, and some teams carry an extra person. This suits
+        limited space, equipment or facilitators.
+      </li>
+    </ul>
+    <p>
+      For example, 14 people with a target of 4 can become four teams of 4, 4, 3 and 3. They can also become three
+      teams of 5, 5 and 4. Both splits are even. The right one depends on whether you have three tables or four.
+    </p>
+
+    <h2>How do you keep uneven teams fair during the activity?</h2>
+    <p>
+      Adjust the activity, not the people. A difference of one matters a lot in a small team and very little in a large
+      one. Losing one person from a side of 4 is a bigger gap than losing one from a side of 11.
+    </p>
+    <p>These adjustments cover most situations:</p>
+    <ul>
+      <li>
+        <strong>Rotate a substitute.</strong> In sports, the larger side keeps one player off and swaps regularly. The
+        sides on the field stay equal.
+      </li>
+      <li>
+        <strong>Use the average.</strong> In scored games, divide the team total by the number of players. A team of 3
+        is then compared fairly with a team of 4.
+      </li>
+      <li>
+        <strong>Give an extra turn.</strong> In turn-based games, one person on the smaller team goes twice. Change
+        that person each round.
+      </li>
+      <li>
+        <strong>Share the roles.</strong> In group work, combine two small roles in the smaller team, such as
+        timekeeper and note-taker.
+      </li>
+      <li>
+        <strong>Create a useful role.</strong> A referee or scorekeeper can make the numbers even. Rotate the role so
+        the same person does not sit out every time.
+      </li>
+    </ul>
+    <p>
+      Announce the adjustment before the teams are drawn. A rule agreed in advance reads as a rule. The same rule
+      announced afterwards reads as a favor to somebody.
+    </p>
+
+    <h2>Are equal teams the same as balanced teams?</h2>
+    <p>
+      No. Equal teams have the same number of people, and balanced teams have similar ability. An equal team generator
+      deals with the first. A random draw treats everyone the same, but it can still put the three strongest players on
+      one side.
+    </p>
+    <p>
+      For a casual game or a classroom task, equal size and a random draw are usually enough. Everyone had the same
+      chance, and nobody was picked last.
+    </p>
+    <p>When ability matters, add a small amount of structure:</p>
+    <ul>
+      <li>
+        <strong>Separate the strongest people.</strong> Keep two or three key players apart and let the rest fall at
+        random.
+      </li>
+      <li>
+        <strong>Draw in tiers.</strong> Split the experienced people first, then the newcomers, and join the results.
+      </li>
+      <li>
+        <strong>Reshuffle between rounds.</strong> One lopsided draw matters less when the next round brings new teams.
+      </li>
+    </ul>
+    <p>
+      Structure can also mean separating close friends, rivals or colleagues from the same department. Keep those rules
+      few. With too many, the draw stops being random and becomes a seating plan.
+    </p>
+    <p>
+      Equal numbers do not guarantee equal participation either. In a multilingual workshop or community event, someone
+      may be in a full-sized group and still miss the briefing. A live translation tool such as{' '}
+      <a href="https://glossa.live/">Glossa</a> lets attendees hear a translation or read captions on their own phone,
+      so the instructions reach everyone before the groups start.
+    </p>
+
+    <h2>How does SplitMyTeam split uneven numbers?</h2>
+    <p>
+      SplitMyTeam always keeps team sizes as even as possible. If the names do not divide exactly, some teams have one
+      more person than others. 11 people in 3 teams become teams of 4, 4 and 3.
+    </p>
+    <p>The tool is free and needs no account. It works like this:</p>
+    <ol>
+      <li><strong>Add the names.</strong> Paste your list of names.</li>
+      <li>
+        <strong>Choose the split.</strong> Set the number of teams, or use “People per team” if the size matters more.
+      </li>
+      <li><strong>Set any limits.</strong> Use “Keep people apart” for people who should not be in the same team.</li>
+      <li><strong>Pick captains if you need them.</strong> SplitMyTeam can choose a random captain for each team.</li>
+      <li><strong>Generate the teams.</strong> Reshuffle if you want new teams for the next round.</li>
+      <li><strong>Pass on the result.</strong> Copy the teams, download them as TXT or CSV, or use “Share link”.</li>
+    </ol>
+    <p>
+      Teams are created in your browser, and the names are never sent to a server. That is useful when the list is a
+      class register or a staff list.
+    </p>
+    <p>
+      For classes, workshops and breakout rooms, the{' '}
+      <a href="/random-group-generator/">random group generator</a> makes even groups from a list of names, by number
+      of groups or by group size. For match days and game nights, there is a separate page to{' '}
+      <a href="/split-into-teams/">divide players into fair teams</a>, with random captains and a way to keep rivals
+      apart.
+    </p>
+
+    <h2>What should you check before you draw the teams?</h2>
+    <p>
+      Check the list, the limits and the rule for changes. Most arguments about a draw start with something that was
+      not settled beforehand.
+    </p>
+    <ul>
+      <li>
+        <strong>The list is current.</strong> Remove anyone absent and add anyone who arrived late. One wrong name can
+        turn an even split into an uneven one.
+      </li>
+      <li>
+        <strong>Each name is distinct.</strong> Add an initial when two people share a first name, so both know which
+        team they are in.
+      </li>
+      <li>
+        <strong>The limits are possible.</strong> Three people who must all be kept apart need at least three teams.
+      </li>
+      <li>
+        <strong>The redraw rule is clear.</strong> Say whether the first draw is final. Drawing again until somebody
+        likes the result is not a random draw.
+      </li>
+      <li>
+        <strong>The draw is visible.</strong> Put the screen where people can see it, so nobody can claim it was
+        rigged.
+      </li>
+    </ul>
+    <p>
+      If someone arrives after the draw, add them to one of the smaller teams. If all teams are the same size, pick the
+      team at random. If someone leaves, redraw only when the gap grows to two or more people.
+    </p>
+
+    <FAQ heading="FAQ" items={faqItems} />
+
+    <h2>Split your list</h2>
+    <p>
+      Count who is there, choose the number of teams, and spread the remainder one person at a time. To skip the
+      counting, paste your names into <a href="/">SplitMyTeam</a>, set the number of teams or “People per team”, and
+      generate the draw. The sizes stay as even as possible, so the only thing left to settle is who starts.
+    </p>
+  </article>
+</MainLayout>
